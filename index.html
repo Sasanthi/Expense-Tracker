@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+    <title>My Expense Tracker</title>
+
+    <link rel="stylesheet" 
+    href="style.css">
+</head>
+<body>
+    <header>
+        <h1>My Expense Tracker</h1>
+        <p>Manage your money, one day at a time</p>
+    </header>
+
+    <section id="summary">
+        <h2>Expense Summary</h2>
+
+        <div class="summary-card">
+            <h3>Total Expenses</h3>
+            <p id="total expense">Rs.0.00</p>
+        </div>
+
+        <div class="summary card">
+            <h3>Number of Transactions</h3>
+            <p id="transaction count">0</p>
+        </div>
+    </section>
+
+    <section id="add-expense">
+        <h2>Add New Expense</h2>
+
+        <form id="expense-form">
+            <label for="description">Description:</label>
+            <input
+            type="text"
+            id="description"
+            placeholder="e.g. Lunch"
+            required>
+
+            <label for="amount">Amount(LKR):</label>
+            <input
+            type="number"
+            id="amount"
+            placeholder="Enter amount"
+            min="0.01"
+            step="0.01"
+            required>
+        <label
+        for="category">Category:</label>
+        <select id="category" required>
+        <option value=" ">Select category</option>
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option> 
+        <option value="Education">Education</option> 
+        <option value="Shopping">Shopping</option>
+        <option value="Health">Health</option>
+        <option value="Other">Other</option>       
+        </select>
+        
+        <label for="date">Date:</label>
+        <input type="date" id="date" required>
+        <button type="submit">Add Expense</button>
+
+        </form>
+        </section>
+
+        <section id="transactions">
+            <h2>Recent Expenses</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody id="expense-list">
+                    <tr>
+                        <td colspan="4">No expenses added yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    
+    <script src="script.js"></script>
+</body>
+</html>
