@@ -1,72 +1,95 @@
 console.log("script loaded!");
-const expenseForm = 
-document.getElementById("expense-form");
 
-const expenseList = 
-document.getElementById("expense-list");
+const expenseForm = document.getElementById("expense-form");
+const expenseList = document.getElementById("expense-list");
 
-const totalExpensesDisplay = 
-document.getElementById("total-expenses");
+const totalExpensesDisplay = document.getElementById("total-expenses");
+const transactionCountDisplay = document.getElementById("transaction-count");
 
-let totalExpenses = 0;
+// Load saved expenses from Local Storage
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
 
-const transactionCountDisplay = 
-document.getElementById("transaction-count");
-let transactionCount = 0;
+// Save expenses to Local Storage
+function saveExpenses() {
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+}
 
-expenseForm.addEventListener("submit",
-    function(event){
-event.preventDefault();
+// Display expenses and update dashboard
+function displayExpenses() {
 
-const description = 
-document.getElementById("description").value;
-const amount =
-document.getElementById("amount").value;
+    expenseList.innerHTML = "";
 
-const category =
-document.getElementById("category").value;
+    if (expenses.length === 0) {
+        expenseList.innerHTML = `
+            <tr>
+                <td colspan="5">No expenses added yet.</td>
+            </tr>
+        `;
+    }
 
-const date = 
-document.getElementById("date").value;
+    expenses.forEach(function(expense, index) {
 
-totalExpenses += Number(amount);
+        const newRow = document.createElement("tr");
 
-totalExpensesDisplay.textContent = 
-"Rs. " + totalExpenses.toFixed(2);
+        newRow.innerHTML = `
+            <td>${expense.description}</td>
+            <td>${expense.category}</td>
+            <td>${expense.date}</td>
+            <td>Rs. ${Number(expense.amount).toFixed(2)}</td>
+            <td><button type="button" class="delete-btn">Delete</button></td>
+        `;
 
-transactionCount++;
+        newRow.querySelector(".delete-btn").addEventListener("click", function() {
 
-transactionCountDisplay.textContent = 
-transactionCount;
+            expenses.splice(index, 1);
 
-if(expenseList.querySelector("td[colspan='5']"))
-{expenseList.innerHTML = "";}
+            saveExpenses();
+            displayExpenses();
 
-const newRow = 
-document.createElement("tr");
+        });
 
-newRow.innerHTML = `
-    <td>${description}</td>
-    <td>${category}</td>
-    <td>${date}</td>
-    <td>Rs. ${Number(amount).toFixed(2)}</td>
-    <td><button type="button"
-    class="delete-btn">Delete</button></td>
-`;
+        expenseList.appendChild(newRow);
 
-expenseList.appendChild(newRow);
+    });
 
-newRow.querySelector(".delete-btn").addEventListener("click",function(){
-    totalExpenses -= Number(amount);
-    totalExpensesDisplay.textContent = "Rs. " +
-    totalExpenses.toFixed(2);
-    transactionCount--;
-    transactionCountDisplay.textContent = 
-    transactionCount;
-    newRow.remove();
-     
+    // Calculate total expenses
+    const totalExpenses = expenses.reduce(function(total, expense) {
+        return total + Number(expense.amount);
+    }, 0);
+
+    totalExpensesDisplay.textContent =
+        "Rs. " + totalExpenses.toFixed(2);
+
+    // Update transaction count
+    transactionCountDisplay.textContent = expenses.length;
+
+}
+
+// Add a new expense
+expenseForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const description = document.getElementById("description").value;
+    const amount = document.getElementById("amount").value;
+    const category = document.getElementById("category").value;
+    const date = document.getElementById("date").value;
+
+    const newExpense = {
+        description: description,
+        amount: Number(amount),
+        category: category,
+        date: date
+    };
+
+    expenses.push(newExpense);
+
+    saveExpenses();
+    displayExpenses();
+
+    expenseForm.reset();
+
 });
 
-
-expenseForm.reset();
-    });
+// Display saved expenses when the page opens
+displayExpenses();
